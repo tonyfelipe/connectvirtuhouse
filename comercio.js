@@ -1,5 +1,5 @@
 (function () {
-  var API = 'https://google.com';
+  var API = 'https://script.google.com/macros/s/AKfycbwjxXCbQfai3k6koI_9MEHKAc3CrQcFVhGqrqnkT50ii9Zwx8DyhCgQKOcsHfuThdo/exec';
   var WHATS = '5511943658504'; // SEU número: 55 + DDD + número
 
   var $ = function (id) { return document.getElementById(id); }; 
