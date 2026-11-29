@@ -6,23 +6,22 @@
   <title>connect&gt;_ virtuhouse | Infraestrutura Logística na Grande São Paulo</title>
   <meta name="description" content="Plataforma de logística sob demanda na Grande São Paulo. Conecte seu comércio a entregadores parceiros com rastreamento e controle operacional.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://github.io">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://googleapis.com 'unsafe-inline'; font-src 'self' https://gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self' https://connectvirtuhouse.com.br;">
+  <link rel="canonical" href="https://connectvirtuhouse.com.br/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="connect>_ virtuhouse | Logística Grande SP">
   <meta property="og:description" content="Operação logística em tempo real para comércios e entregadores na Grande São Paulo.">
-  <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://connectvirtuhouse.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="connect>_ virtuhouse">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#8e959e">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239aa1a9' stroke='%231c1f23' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23121417' font-family='monospace' font-weight='bold' font-size='28'%3E%3E_%3C/text%3E%3C/svg%3E">
-  
-  <!-- Fontes Modernas Estilo Calculadora Digital -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%239aa1a9' stroke='%231c1f23' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23121417' font-family='monospace' font-weight='bold' font-size='28'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -31,7 +30,7 @@
     "@type": "LocalBusiness",
     "name": "connect>_ virtuhouse",
     "description": "Plataforma de logística e despacho de entregas sob demanda na Grande São Paulo.",
-    "url": "https://github.io",
+    "url": "https://connectvirtuhouse.com.br/",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "São Paulo",
@@ -48,7 +47,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-plate" aria-label="connect virtuhouse início">
-        <svg class="brand-svg" width="245" height="64" viewBox="0 0 265 68" fill="none" xmlns="http://w3.org" role="img" aria-label="Logotipo metálico connect>_ virtuhouse">
+        <svg class="brand-svg" width="245" height="64" viewBox="0 0 265 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo metálico connect>_ virtuhouse">
           <defs>
             <linearGradient id="metalPlate" x1="0" y1="0" x2="265" y2="68" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#d5dae0"/>
@@ -185,6 +184,7 @@
     </div>
   </footer>
 
+  <!-- Janela de login genérica (Motoqueiro e Admin) -->
   <dialog id="auth-modal" class="hardware-modal" aria-labelledby="modal-title">
     <div class="modal-frame">
       <header class="modal-header">
@@ -196,3 +196,95 @@
       </header>
 
       <form id="login-form" class="modal-form" novalidate>
+        <input type="hidden" id="user-role" value="">
+        <p id="modal-role-desc" class="modal-desc"></p>
+
+        <div class="field-group">
+          <label for="login-id">IDENTIFICADOR</label>
+          <input id="login-id" type="text" autocomplete="username">
+        </div>
+        <div class="field-group">
+          <label for="login-pass">CHAVE DE ACESSO</label>
+          <input id="login-pass" type="password" autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-hardware">
+          <span>Entrar</span>
+          <span class="btn-arrow" aria-hidden="true">&gt;_</span>
+        </button>
+        <p id="form-feedback" class="cad-feedback" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Janela do Portal do Comércio (login, cadastro e pedido) -->
+  <dialog id="cx-modal" class="hardware-modal" aria-labelledby="cx-title">
+    <div class="modal-frame">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">PORTAL DO COMÉRCIO</span>
+          <h2 id="cx-title">Acesso do Lojista</h2>
+        </div>
+        <button type="button" id="cx-close" class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+
+      <div class="modal-form">
+
+        <!-- LOGIN -->
+        <section id="cx-login">
+          <form id="cx-login-form" novalidate>
+            <div class="field-group"><label for="cx-l-id">TELEFONE OU E-MAIL</label>
+              <input id="cx-l-id" type="text" autocomplete="username"></div>
+            <div class="field-group"><label for="cx-l-pass">SENHA</label>
+              <input id="cx-l-pass" type="password" autocomplete="current-password"></div>
+            <button type="submit" class="btn-hardware"><span>Entrar</span><span class="btn-arrow">&gt;_</span></button>
+            <p class="cad-feedback" id="cx-l-msg" role="status"></p>
+          </form>
+          <button type="button" class="link-btn" id="cx-go-cad">Ainda não tenho cadastro</button>
+        </section>
+
+        <!-- CADASTRO -->
+        <section id="cx-cad" hidden>
+          <form id="cx-cad-form" novalidate>
+            <div class="field-group"><label for="cx-c-loja">NOME DA LOJA</label><input id="cx-c-loja" type="text" maxlength="100"></div>
+            <div class="field-group"><label for="cx-c-resp">RESPONSÁVEL</label><input id="cx-c-resp" type="text" maxlength="100"></div>
+            <div class="field-group"><label for="cx-c-tel">WHATSAPP (COM DDD)</label><input id="cx-c-tel" type="tel" inputmode="numeric" placeholder="11 99999-9999"></div>
+            <div class="field-group"><label for="cx-c-email">E-MAIL</label><input id="cx-c-email" type="email" maxlength="120"></div>
+            <div class="field-group"><label for="cx-c-end">ENDEREÇO DA LOJA</label><input id="cx-c-end" type="text" maxlength="250"></div>
+            <div class="field-group"><label for="cx-c-pass">CRIE UMA SENHA (MÍN. 8)</label>
+              <input id="cx-c-pass" type="password" autocomplete="new-password" maxlength="100"></div>
+            <div class="hp-field" aria-hidden="true"><input type="text" id="cx-c-hp" tabindex="-1" autocomplete="off"></div>
+            <label class="check-lgpd"><input id="cx-c-lgpd" type="checkbox">
+              <span>Concordo com o uso dos meus dados para cadastro e contato sobre o serviço.</span></label>
+            <button type="submit" class="btn-hardware"><span>Enviar cadastro</span><span class="btn-arrow">&gt;_</span></button>
+            <p class="cad-feedback" id="cx-c-msg" role="status"></p>
+          </form>
+          <button type="button" class="link-btn" id="cx-go-login">Já tenho cadastro</button>
+        </section>
+
+        <!-- PAINEL -->
+        <section id="cx-painel" hidden>
+          <p class="cx-hello">Olá, <strong id="cx-nome"></strong></p>
+          <form id="cx-ped-form" novalidate>
+            <div class="field-group"><label for="cx-p-coleta">ENDEREÇO DE COLETA</label><input id="cx-p-coleta" type="text" maxlength="250"></div>
+            <div class="field-group"><label for="cx-p-entrega">ENDEREÇO DE ENTREGA</label><input id="cx-p-entrega" type="text" maxlength="250"></div>
+            <div class="field-group"><label for="cx-p-obs">OBSERVAÇÕES (OPCIONAL)</label><input id="cx-p-obs" type="text" maxlength="300"></div>
+            <button type="submit" id="cx-p-btn" class="btn-hardware"><span>Solicitar entrega · R$ 17,90</span><span class="btn-arrow">&gt;_</span></button>
+            <p class="cad-feedback" id="cx-p-msg" role="status"></p>
+          </form>
+          <a id="cx-whats" class="btn-whats" href="#" target="_blank" rel="noopener" hidden>Enviar pedido pelo WhatsApp</a>
+          <p id="cx-whats-help" class="cad-feedback" hidden>Toque no botão verde e depois em <strong>enviar</strong> no WhatsApp.</p>
+
+          <h3 class="cx-sub">Meus pedidos</h3>
+          <ul id="cx-lista" class="cx-lista"></ul>
+          <button type="button" class="link-btn" id="cx-sair">Sair</button>
+        </section>
+
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+  <script src="comercio.js" defer></script>
+</body>
+</html>
