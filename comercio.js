@@ -1,5 +1,5 @@
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbwjxXCbQfai3k6koI_9MEHKAc3CrQcFVhGqrqnkT50ii9Zwx8DyhCgQKOcsHfuThdo/exec';
+  var API = 'https://google.com';
   var WHATS = '5511943658504'; // SEU número: 55 + DDD + número
 
   var $ = function (id) { return document.getElementById(id); }; 
@@ -25,7 +25,6 @@
     }).then(function (r) { return r.json(); });
   }
 
-  // Abre o modal ao tocar em "Acessar Comércio" (antes do script.js antigo)
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-role="comercio"]');
     if (!b) return;
@@ -118,7 +117,7 @@
         '\nColeta: ' + r.coleta + '\nEntrega: ' + r.entrega +
         (r.observacoes ? '\nObs: ' + r.observacoes : '') +
         '\nValor: R$ 17,90';
-      $('cx-whats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto);
+      $('cx-whats').href = 'https://wa.me' + WHATS + '?text=' + encodeURIComponent(texto);
       $('cx-whats').hidden = false;
       $('cx-whats-help').hidden = false;
       $('cx-p-entrega').value = ''; $('cx-p-obs').value = '';
