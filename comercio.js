@@ -1,6 +1,6 @@
 (function () {
   /* ====== TROQUE ESTAS DUAS LINHAS ====== */
-  var API = 'https://script.google.com/macros/s/AKfycbz1AvS9vYt2PSGWLUoOsc6ixpjgVSNy0gV9NHTcgl9s7QH3SmzBGaY0RMJlyA3BIWUn/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbyIoHSRCYdJwBTdC9EZQW8mxGbC_neUUEFCHV-ytpHostA6YkozEtCrnr38YtDoWoGo/exec';
   var WHATS = '5511943658504'; // 55 + DDD + número
   /* ====================================== */
 
