@@ -181,6 +181,7 @@
     <div class="container footer-inner">
       <p>&copy; <span id="current-year">2026</span> <strong>connect&gt;_ virtuhouse</strong> — Engenharia Logística.</p>
       <p class="system-telemetry">GATEWAY: <code id="api-status-text">STANDBY // PRONTO PARA API</code></p>
+      <p class="company-line">Connect Pontis LLC</p>
     </div>
   </footer>
 
@@ -253,7 +254,12 @@
             <div class="field-group"><label for="cx-c-end">ENDEREÇO DA LOJA</label><input id="cx-c-end" type="text" maxlength="250"></div>
             <div class="field-group"><label for="cx-c-pass">CRIE UMA SENHA (MÍN. 8)</label>
               <input id="cx-c-pass" type="password" autocomplete="new-password" maxlength="100"></div>
-            <div class="hp-field" aria-hidden="true"><input type="text" id="cx-c-hp" tabindex="-1" autocomplete="off"></div>
+
+            <!-- isca contra robôs: invisível, não mexer -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <input type="text" id="cx-c-hp" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
             <label class="check-lgpd"><input id="cx-c-lgpd" type="checkbox">
               <span>Concordo com o uso dos meus dados para cadastro e contato sobre o serviço.</span></label>
             <button type="submit" class="btn-hardware"><span>Enviar cadastro</span><span class="btn-arrow">&gt;_</span></button>
