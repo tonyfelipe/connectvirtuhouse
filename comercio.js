@@ -1,8 +1,5 @@
 (function () {
-  /* ====== TROQUE ESTAS DUAS LINHAS ====== */
-  var API = 'https://script.google.com/macros/s/AKfycbyIoHSRCYdJwBTdC9EZQW8mxGbC_neUUEFCHV-ytpHostA6YkozEtCrnr38YtDoWoGo/exec';
-  var WHATS = '5511943658504'; // 55 + DDD + número
-  /* ====================================== */
+  var API = 'https://script.google.com/macros/s/AKfycbwjxXCbQfai3k6koI_9MEHKAc3CrQcFVhGqrqnkT50ii9Zwx8DyhCgQKOcsHfuThdo/exec';
 
   var $ = function (id) { return document.getElementById(id); };
   var modal = $('cx-modal');
@@ -25,7 +22,6 @@
     } catch (e) {}
   }
 
-  // Chama o Apps Script e entende a resposta
   function api(corpo) {
     return fetch(API, {
       method: 'POST',
@@ -64,6 +60,12 @@
   $('cx-go-cad').addEventListener('click', function () { show('cad'); });
   $('cx-go-login').addEventListener('click', function () { show('login'); });
 
+  // Máscara do CEP: 00000-000
+  $('cx-p-cep').addEventListener('input', function () {
+    var n = this.value.replace(/\D/g, '').slice(0, 8);
+    this.value = n.length > 5 ? n.slice(0, 5) + '-' + n.slice(5) : n;
+  });
+
   function abrir() {
     modal.showModal();
     if (ler('cx_token')) entrarPainel(); else show('login');
@@ -72,8 +74,6 @@
   function entrarPainel() {
     $('cx-nome').textContent = ler('cx_nome');
     $('cx-p-coleta').value = ler('cx_end');
-    $('cx-whats').hidden = true;
-    $('cx-whats-help').hidden = true;
     msg($('cx-p-msg'), '');
     show('painel');
     carregarPedidos();
@@ -125,10 +125,9 @@
     msg(m, 'Enviando... pode levar alguns segundos.');
     api(d).then(function (r) {
       if (!r.ok) return msg(m, r.erro || 'Não foi possível cadastrar.', 'error');
-      // Sem "id" significa que o servidor não gravou (ex.: filtro anti-robô)
       if (!r.id) return msg(m, 'O cadastro não foi gravado. Atualize a página (Ctrl+F5) e tente de novo.', 'error');
       $('cx-cad-form').reset();
-      msg(m, 'Cadastro recebido! Código: ' + r.id + '. Assim que for aprovado, você já pode entrar.', 'ok');
+      msg(m, 'Cadastro recebido! Assim que for aprovado, você já pode entrar.', 'ok');
     }).catch(function (err) { erroDeRede(m, err); });
   });
 
@@ -136,27 +135,35 @@
   $('cx-ped-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var m = $('cx-p-msg'), btn = $('cx-p-btn');
-    var coleta = $('cx-p-coleta').value.trim(), entrega = $('cx-p-entrega').value.trim();
-    if (!coleta || !entrega) return msg(m, 'Informe coleta e entrega.', 'error');
+    var d = {
+      acao: 'pedido',
+      token: ler('cx_token'),
+      coleta: $('cx-p-coleta').value.trim(),
+      dest_nome: $('cx-p-nome').value.trim(),
+      dest_telefone: $('cx-p-tel').value.trim(),
+      dest_cep: $('cx-p-cep').value.trim(),
+      dest_rua: $('cx-p-rua').value.trim(),
+      dest_numero: $('cx-p-num').value.trim(),
+      dest_bairro: $('cx-p-bairro').value.trim(),
+      dest_cidade: $('cx-p-cidade').value.trim(),
+      dest_complemento: $('cx-p-compl').value.trim(),
+      observacoes: $('cx-p-obs').value.trim()
+    };
+    if (!d.coleta) return msg(m, 'Informe o endereço de coleta.', 'error');
+    if (!d.dest_nome || !d.dest_cep || !d.dest_rua || !d.dest_numero || !d.dest_cidade)
+      return msg(m, 'Preencha nome, CEP, rua, número e cidade da entrega.', 'error');
+    if (d.dest_cep.replace(/\D/g, '').length !== 8)
+      return msg(m, 'CEP inválido. Use 8 números.', 'error');
+
     btn.disabled = true;
     msg(m, 'Registrando pedido...');
-    api({
-      acao: 'pedido', token: ler('cx_token'), coleta: coleta, entrega: entrega,
-      observacoes: $('cx-p-obs').value.trim()
-    }).then(function (r) {
+    api(d).then(function (r) {
       if (r.sessao === false) return sessaoExpirou();
       if (!r.ok) return msg(m, r.erro || 'Não foi possível registrar.', 'error');
       if (!r.id) return msg(m, 'O pedido não foi gravado. Tente de novo.', 'error');
-      msg(m, 'Pedido #' + r.id + ' registrado!', 'ok');
-      var texto = 'Olá! Pedido #' + r.id + '\nLoja: ' + r.nome_loja +
-        '\nColeta: ' + r.coleta + '\nEntrega: ' + r.entrega +
-        (r.observacoes ? '\nObs: ' + r.observacoes : '') +
-        '\nValor: R$ 17,90';
-      $('cx-whats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto);
-      $('cx-whats').hidden = false;
-      $('cx-whats-help').hidden = false;
-      $('cx-p-entrega').value = '';
-      $('cx-p-obs').value = '';
+      msg(m, 'Pedido #' + r.id + ' registrado! Aguarde a confirmação.', 'ok');
+      ['cx-p-nome', 'cx-p-tel', 'cx-p-cep', 'cx-p-rua', 'cx-p-num',
+       'cx-p-bairro', 'cx-p-cidade', 'cx-p-compl', 'cx-p-obs'].forEach(function (id) { $(id).value = ''; });
       carregarPedidos();
     }).catch(function (err) { erroDeRede(m, err); })
       .then(function () { btn.disabled = false; });
@@ -180,7 +187,7 @@
         var a = document.createElement('strong');
         a.textContent = '#' + p.id + ' · ' + p.status;
         var b = document.createElement('span');
-        b.textContent = p.coleta + ' → ' + p.entrega;
+        b.textContent = p.destinatario + ' · ' + p.destino;
         li.appendChild(a);
         li.appendChild(document.createElement('br'));
         li.appendChild(b);
