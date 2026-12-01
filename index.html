@@ -272,14 +272,32 @@
         <section id="cx-painel" hidden>
           <p class="cx-hello">Olá, <strong id="cx-nome"></strong></p>
           <form id="cx-ped-form" novalidate>
-            <div class="field-group"><label for="cx-p-coleta">ENDEREÇO DE COLETA</label><input id="cx-p-coleta" type="text" maxlength="250"></div>
-            <div class="field-group"><label for="cx-p-entrega">ENDEREÇO DE ENTREGA</label><input id="cx-p-entrega" type="text" maxlength="250"></div>
-            <div class="field-group"><label for="cx-p-obs">OBSERVAÇÕES (OPCIONAL)</label><input id="cx-p-obs" type="text" maxlength="300"></div>
+            <div class="field-group"><label for="cx-p-coleta">ENDEREÇO DE COLETA</label>
+              <input id="cx-p-coleta" type="text" maxlength="250"></div>
+
+            <h3 class="cx-sub">Dados da entrega</h3>
+            <div class="field-group"><label for="cx-p-nome">NOME DE QUEM VAI RECEBER</label>
+              <input id="cx-p-nome" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-tel">TELEFONE DE QUEM RECEBE (OPCIONAL)</label>
+              <input id="cx-p-tel" type="tel" inputmode="numeric" placeholder="11 99999-9999" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-cep">CEP</label>
+              <input id="cx-p-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-rua">RUA</label>
+              <input id="cx-p-rua" type="text" maxlength="150" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-num">NÚMERO</label>
+              <input id="cx-p-num" type="text" maxlength="20" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-bairro">BAIRRO (OPCIONAL)</label>
+              <input id="cx-p-bairro" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-cidade">CIDADE</label>
+              <input id="cx-p-cidade" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-compl">COMPLEMENTO (OPCIONAL)</label>
+              <input id="cx-p-compl" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-obs">OBSERVAÇÕES (OPCIONAL)</label>
+              <input id="cx-p-obs" type="text" maxlength="300" autocomplete="off"></div>
+
             <button type="submit" id="cx-p-btn" class="btn-hardware"><span>Solicitar entrega · R$ 17,90</span><span class="btn-arrow">&gt;_</span></button>
             <p class="cad-feedback" id="cx-p-msg" role="status"></p>
           </form>
-          <a id="cx-whats" class="btn-whats" href="#" target="_blank" rel="noopener" hidden>Enviar pedido pelo WhatsApp</a>
-          <p id="cx-whats-help" class="cad-feedback" hidden>Toque no botão verde e depois em <strong>enviar</strong> no WhatsApp.</p>
 
           <h3 class="cx-sub">Meus pedidos</h3>
           <ul id="cx-lista" class="cx-lista"></ul>
