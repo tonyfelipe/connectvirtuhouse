@@ -1,5 +1,5 @@
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbwjxXCbQfai3k6koI_9MEHKAc3CrQcFVhGqrqnkT50ii9Zwx8DyhCgQKOcsHfuThdo/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbxKTCLCy-Je5csfIuh8M5VBtXwMUfrCBje4qCCC9G_X2Le7lzxINnM5HPgapoJzpV-7/exec';
 
   var $ = function (id) { return document.getElementById(id); };
   var modal = $('cx-modal');
