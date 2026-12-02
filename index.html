@@ -6,12 +6,12 @@
   <title>connect&gt;_ virtuhouse | Infraestrutura Logística na Grande São Paulo</title>
   <meta name="description" content="Plataforma de logística sob demanda na Grande São Paulo. Conecte seu comércio a entregadores parceiros com rastreamento e controle operacional.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://connectvirtuhouse.com.br/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+  <link rel="canonical" href="https://connectvirtuhouse.com/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://viacep.com.br;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="connect>_ virtuhouse | Logística Grande SP">
   <meta property="og:description" content="Operação logística em tempo real para comércios e entregadores na Grande São Paulo.">
-  <meta property="og:url" content="https://connectvirtuhouse.com.br/">
+  <meta property="og:url" content="https://connectvirtuhouse.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="connect>_ virtuhouse">
   <meta property="og:locale" content="pt_BR">
@@ -24,13 +24,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
+  <style>
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .cx-lista { max-height: 340px; }
+    .cx-lista li { line-height: 1.5; }
+    .mini-btn { display: inline-block; margin: .5rem .5rem 0 0; padding: .5rem .8rem; font-family: var(--font-calc); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--silver-100); background: #1e2329; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; text-decoration: none; }
+    .mini-btn:hover { border-color: var(--silver-200); }
+    .mini-btn.ok { background: #25d366; color: #06210f; border-color: #25d366; }
+    .cx-nota { font-size: .8rem; color: var(--silver-400); margin-bottom: 1rem; }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "connect>_ virtuhouse",
     "description": "Plataforma de logística e despacho de entregas sob demanda na Grande São Paulo.",
-    "url": "https://connectvirtuhouse.com.br/",
+    "url": "https://connectvirtuhouse.com/",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "São Paulo",
@@ -97,7 +107,6 @@
               <h3>Portal do Comércio</h3>
               <p>Solicite entregadores parceiros em segundos, calcule fretes por quilometragem e acompanhe cada pedido até a entrega.</p>
             </div>
-
             <div class="card-bottom">
               <ul class="spec-list">
                 <li>Despacho imediato na Grande SP</li>
@@ -120,7 +129,6 @@
               <h3>Portal do Motoqueiro</h3>
               <p>Receba chamados georreferenciados, otimize múltiplas coletas na mesma rota e acompanhe seus repasses sem burocracia.</p>
             </div>
-
             <div class="card-bottom">
               <ul class="spec-list">
                 <li>Alocação inteligente por proximidade</li>
@@ -143,7 +151,6 @@
               <h3>Administrador Geral</h3>
               <p>Supervisão completa da malha logística, homologação de parceiros, parametrização de tarifas e auditoria operacional.</p>
             </div>
-
             <div class="card-bottom">
               <ul class="spec-list">
                 <li>Torre de controle em tempo real</li>
@@ -167,7 +174,6 @@
           <h2 id="cobertura-heading">Malha Integrada na Grande SP</h2>
           <p>Operação estruturada para atender toda a capital paulista e principais polos metropolitanos: Guarulhos, Osasco, Barueri, Santo André, São Bernardo do Campo, São Caetano do Sul, Diadema e Taboão da Serra.</p>
         </article>
-
         <article id="arquitetura" class="spec-panel">
           <span class="panel-tag">BACKEND READY</span>
           <h2>Arquitetura Desacoplada</h2>
@@ -185,7 +191,7 @@
     </div>
   </footer>
 
-  <!-- Janela de login genérica (Motoqueiro e Admin) -->
+  <!-- Janela genérica (Administrador) -->
   <dialog id="auth-modal" class="hardware-modal" aria-labelledby="modal-title">
     <div class="modal-frame">
       <header class="modal-header">
@@ -195,11 +201,9 @@
         </div>
         <button type="button" id="close-modal" class="btn-close" aria-label="Fechar janela">&times;</button>
       </header>
-
       <form id="login-form" class="modal-form" novalidate>
         <input type="hidden" id="user-role" value="">
         <p id="modal-role-desc" class="modal-desc"></p>
-
         <div class="field-group">
           <label for="login-id">IDENTIFICADOR</label>
           <input id="login-id" type="text" autocomplete="username">
@@ -208,7 +212,6 @@
           <label for="login-pass">CHAVE DE ACESSO</label>
           <input id="login-pass" type="password" autocomplete="current-password">
         </div>
-
         <button type="submit" class="btn-hardware">
           <span>Entrar</span>
           <span class="btn-arrow" aria-hidden="true">&gt;_</span>
@@ -218,7 +221,7 @@
     </div>
   </dialog>
 
-  <!-- Janela do Portal do Comércio (login, cadastro e pedido) -->
+  <!-- ================= PORTAL DO COMÉRCIO ================= -->
   <dialog id="cx-modal" class="hardware-modal" aria-labelledby="cx-title">
     <div class="modal-frame">
       <header class="modal-header">
@@ -251,11 +254,21 @@
             <div class="field-group"><label for="cx-c-resp">RESPONSÁVEL</label><input id="cx-c-resp" type="text" maxlength="100"></div>
             <div class="field-group"><label for="cx-c-tel">WHATSAPP (COM DDD)</label><input id="cx-c-tel" type="tel" inputmode="numeric" placeholder="11 99999-9999"></div>
             <div class="field-group"><label for="cx-c-email">E-MAIL</label><input id="cx-c-email" type="email" maxlength="120"></div>
-            <div class="field-group"><label for="cx-c-end">ENDEREÇO DA LOJA</label><input id="cx-c-end" type="text" maxlength="250"></div>
+            <div class="field-group"><label for="cx-c-doc">CPF OU CNPJ (OPCIONAL)</label><input id="cx-c-doc" type="text" inputmode="numeric" maxlength="18"></div>
+            <div class="field-group"><label for="cx-c-cep">CEP DA LOJA</label><input id="cx-c-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+            <div class="field-group"><label for="cx-c-rua">RUA</label><input id="cx-c-rua" type="text" maxlength="150"></div>
+            <div class="grid-2">
+              <div class="field-group"><label for="cx-c-num">NÚMERO</label><input id="cx-c-num" type="text" maxlength="20"></div>
+              <div class="field-group"><label for="cx-c-compl">COMPLEMENTO</label><input id="cx-c-compl" type="text" maxlength="100"></div>
+            </div>
+            <div class="field-group"><label for="cx-c-bairro">BAIRRO</label><input id="cx-c-bairro" type="text" maxlength="100"></div>
+            <div class="grid-2">
+              <div class="field-group"><label for="cx-c-cidade">CIDADE</label><input id="cx-c-cidade" type="text" maxlength="100"></div>
+              <div class="field-group"><label for="cx-c-uf">UF</label><input id="cx-c-uf" type="text" maxlength="2" placeholder="SP"></div>
+            </div>
             <div class="field-group"><label for="cx-c-pass">CRIE UMA SENHA (MÍN. 8)</label>
               <input id="cx-c-pass" type="password" autocomplete="new-password" maxlength="100"></div>
 
-            <!-- isca contra robôs: invisível, não mexer -->
             <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
               <input type="text" id="cx-c-hp" name="website_url" tabindex="-1" autocomplete="off">
             </div>
@@ -284,14 +297,24 @@
               <input id="cx-p-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="off"></div>
             <div class="field-group"><label for="cx-p-rua">RUA</label>
               <input id="cx-p-rua" type="text" maxlength="150" autocomplete="off"></div>
-            <div class="field-group"><label for="cx-p-num">NÚMERO</label>
-              <input id="cx-p-num" type="text" maxlength="20" autocomplete="off"></div>
-            <div class="field-group"><label for="cx-p-bairro">BAIRRO (OPCIONAL)</label>
+            <div class="grid-2">
+              <div class="field-group"><label for="cx-p-num">NÚMERO</label>
+                <input id="cx-p-num" type="text" maxlength="20" autocomplete="off"></div>
+              <div class="field-group"><label for="cx-p-compl">COMPLEMENTO</label>
+                <input id="cx-p-compl" type="text" maxlength="100" autocomplete="off"></div>
+            </div>
+            <div class="field-group"><label for="cx-p-bairro">BAIRRO</label>
               <input id="cx-p-bairro" type="text" maxlength="100" autocomplete="off"></div>
-            <div class="field-group"><label for="cx-p-cidade">CIDADE</label>
-              <input id="cx-p-cidade" type="text" maxlength="100" autocomplete="off"></div>
-            <div class="field-group"><label for="cx-p-compl">COMPLEMENTO (OPCIONAL)</label>
-              <input id="cx-p-compl" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="grid-2">
+              <div class="field-group"><label for="cx-p-cidade">CIDADE</label>
+                <input id="cx-p-cidade" type="text" maxlength="100" autocomplete="off"></div>
+              <div class="field-group"><label for="cx-p-uf">UF</label>
+                <input id="cx-p-uf" type="text" maxlength="2" placeholder="SP" autocomplete="off"></div>
+            </div>
+            <div class="field-group"><label for="cx-p-ref">PONTO DE REFERÊNCIA (OPCIONAL)</label>
+              <input id="cx-p-ref" type="text" maxlength="150" autocomplete="off"></div>
+            <div class="field-group"><label for="cx-p-desc">O QUE VAI SER ENTREGUE (OPCIONAL)</label>
+              <input id="cx-p-desc" type="text" maxlength="150" placeholder="Ex.: 1 caixa pequena" autocomplete="off"></div>
             <div class="field-group"><label for="cx-p-obs">OBSERVAÇÕES (OPCIONAL)</label>
               <input id="cx-p-obs" type="text" maxlength="300" autocomplete="off"></div>
 
@@ -299,7 +322,10 @@
             <p class="cad-feedback" id="cx-p-msg" role="status"></p>
           </form>
 
+          <a id="cx-pagar" class="btn-whats" href="#" target="_blank" rel="noopener" hidden>Pagar agora (Pix ou cartão)</a>
+
           <h3 class="cx-sub">Meus pedidos</h3>
+          <p class="cx-nota">Depois de pagar, volte aqui e toque em "Já paguei" para atualizar.</p>
           <ul id="cx-lista" class="cx-lista"></ul>
           <button type="button" class="link-btn" id="cx-sair">Sair</button>
         </section>
@@ -308,7 +334,76 @@
     </div>
   </dialog>
 
+  <!-- ================= PORTAL DO MOTOQUEIRO ================= -->
+  <dialog id="mq-modal" class="hardware-modal" aria-labelledby="mq-title">
+    <div class="modal-frame">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">PORTAL DO ENTREGADOR</span>
+          <h2 id="mq-title">Acesso do Motoqueiro</h2>
+        </div>
+        <button type="button" id="mq-close" class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+
+      <div class="modal-form">
+
+        <section id="mq-login">
+          <form id="mq-login-form" novalidate>
+            <div class="field-group"><label for="mq-l-id">TELEFONE OU E-MAIL</label>
+              <input id="mq-l-id" type="text" autocomplete="username"></div>
+            <div class="field-group"><label for="mq-l-pass">SENHA</label>
+              <input id="mq-l-pass" type="password" autocomplete="current-password"></div>
+            <button type="submit" class="btn-hardware"><span>Entrar</span><span class="btn-arrow">&gt;_</span></button>
+            <p class="cad-feedback" id="mq-l-msg" role="status"></p>
+          </form>
+          <button type="button" class="link-btn" id="mq-go-cad">Quero ser entregador parceiro</button>
+        </section>
+
+        <section id="mq-cad" hidden>
+          <form id="mq-cad-form" novalidate>
+            <div class="field-group"><label for="mq-c-nome">NOME COMPLETO</label><input id="mq-c-nome" type="text" maxlength="100"></div>
+            <div class="field-group"><label for="mq-c-cpf">CPF</label><input id="mq-c-cpf" type="text" inputmode="numeric" maxlength="14"></div>
+            <div class="field-group"><label for="mq-c-tel">WHATSAPP (COM DDD)</label><input id="mq-c-tel" type="tel" inputmode="numeric" placeholder="11 99999-9999"></div>
+            <div class="field-group"><label for="mq-c-email">E-MAIL</label><input id="mq-c-email" type="email" maxlength="120"></div>
+            <div class="field-group"><label for="mq-c-cnh">Nº DA CNH (11 NÚMEROS)</label><input id="mq-c-cnh" type="text" inputmode="numeric" maxlength="11"></div>
+            <div class="grid-2">
+              <div class="field-group"><label for="mq-c-placa">PLACA</label><input id="mq-c-placa" type="text" maxlength="8"></div>
+              <div class="field-group"><label for="mq-c-modelo">MODELO DA MOTO</label><input id="mq-c-modelo" type="text" maxlength="60"></div>
+            </div>
+            <div class="field-group"><label for="mq-c-cidade">CIDADE ONDE ATUA</label><input id="mq-c-cidade" type="text" maxlength="100"></div>
+            <div class="field-group"><label for="mq-c-pix">CHAVE PIX PARA REPASSE</label><input id="mq-c-pix" type="text" maxlength="100"></div>
+            <div class="field-group"><label for="mq-c-pass">CRIE UMA SENHA (MÍN. 8)</label>
+              <input id="mq-c-pass" type="password" autocomplete="new-password" maxlength="100"></div>
+
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <input type="text" id="mq-c-hp" name="site_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="check-lgpd"><input id="mq-c-lgpd" type="checkbox">
+              <span>Concordo com o uso dos meus dados para cadastro, análise e contato sobre o serviço.</span></label>
+            <button type="submit" class="btn-hardware"><span>Enviar cadastro</span><span class="btn-arrow">&gt;_</span></button>
+            <p class="cad-feedback" id="mq-c-msg" role="status"></p>
+          </form>
+          <button type="button" class="link-btn" id="mq-go-login">Já tenho cadastro</button>
+        </section>
+
+        <section id="mq-painel" hidden>
+          <p class="cx-hello">Olá, <strong id="mq-nome"></strong></p>
+          <p class="cad-feedback" id="mq-msg" role="status"></p>
+          <h3 class="cx-sub">Minhas corridas em andamento</h3>
+          <ul id="mq-minhas" class="cx-lista"></ul>
+          <h3 class="cx-sub">Corridas disponíveis</h3>
+          <ul id="mq-disp" class="cx-lista"></ul>
+          <button type="button" class="mini-btn" id="mq-atualizar">Atualizar lista</button>
+          <button type="button" class="link-btn" id="mq-sair">Sair</button>
+        </section>
+
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js" defer></script>
   <script src="comercio.js" defer></script>
+  <script src="motoqueiro.js" defer></script>
 </body>
 </html>
