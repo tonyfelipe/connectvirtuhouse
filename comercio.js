@@ -138,7 +138,8 @@
     var d = {
       acao: 'pedido',
       token: ler('cx_token'),
-      coleta: $('cx-p-coleta').value.trim(),
+      // se a coleta estiver vazia, usa o endereço da loja
+      coleta: $('cx-p-coleta').value.trim() || ler('cx_end'),
       dest_nome: $('cx-p-nome').value.trim(),
       dest_telefone: $('cx-p-tel').value.trim(),
       dest_cep: $('cx-p-cep').value.trim(),
@@ -149,7 +150,6 @@
       dest_complemento: $('cx-p-compl').value.trim(),
       observacoes: $('cx-p-obs').value.trim()
     };
-    if (!d.coleta) return msg(m, 'Informe o endereço de coleta.', 'error');
     if (!d.dest_nome || !d.dest_cep || !d.dest_rua || !d.dest_numero || !d.dest_cidade)
       return msg(m, 'Preencha nome, CEP, rua, número e cidade da entrega.', 'error');
     if (d.dest_cep.replace(/\D/g, '').length !== 8)
