@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento | connect&gt;_ virtuhouse</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pg { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+    .pg .terminal-card { max-width: 520px; width: 100%; text-align: center; }
+    .pg h1 { font-size: 1.6rem; }
+    .pg .ped { font-family: var(--font-display); color: var(--silver-200); margin-bottom: 1.25rem; }
+    .pg .btn-hardware { justify-content: center; text-decoration: none; margin-top: .75rem; }
+  </style>
+</head>
+<body>
+  <main class="pg">
+    <article class="terminal-card">
+      <h1 id="pg-titulo">Conferindo seu pagamento...</h1>
+      <p class="ped" id="pg-ped"></p>
+      <p id="pg-msg">Aguarde alguns instantes.</p>
+      <button type="button" class="btn-hardware" id="pg-verificar" hidden><span>Verificar novamente</span></button>
+      <a class="btn-hardware" href="index.html"><span>Voltar ao site</span></a>
+    </article>
+  </main>
+  <script src="pagamento.js" defer></script>
+</body>
+</html>
